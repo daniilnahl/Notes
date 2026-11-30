@@ -1,25 +1,24 @@
 int parseCommand(char* line, char* outTokens[], int maxTokens) {
+    //the whole idea is to check that line is a valid char style string,
+    //check other parameters to be valid
+    //if yes then assign the first string segment into outTokens
+    //and loop within a while loop and increment pointers when a comma is met
     if (line == NULL ||
-    !(*line) || 
-    maxTokens <= 0 ||
-    *line == '\0') return 0;
+        !(*line)||
+        maxTokens <= 0) return 0; 
 
-    int count = 0;
-    char* p = line;
-    
-    outTokens[count++] = p;
-    while (*p && count < maxTokens){
-        if (*p == ','){
-            *p='\0';
-            p++;
-            outTokens[count++] = p;
-            continue;
-        }
-
-        p++;
+    int currTokens = 0;
+    char* tempLine = line; //so we dont modify where line pointer points to directly
+    outTokens[currTokens++] = tempLine; //assign the starting address of 1st valid string segment
+    while (*tempLine && currTokens != maxTokens){
+        if (*tempLine == ','){
+            *tempLine='\0';
+            tempLine++;
+            outTokens[currTokens++] = tempLine; 
+        } else tempLine++;
     }
 
-    return count;
+    return currTokens;
 }
 
 /****** 
