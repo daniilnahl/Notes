@@ -40,6 +40,7 @@ public:
                 table.pop_front();
                 cache.erase(lru);
             }
+            int lvalue = rvalue;
             table.push_back(key);
             cache[key] = {value, prev(table.end())};
         }
